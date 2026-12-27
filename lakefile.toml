@@ -1,0 +1,20 @@
+name = "weighted_means"
+version = "0.1.0"
+description = "Sharp worst-case risk ratios for linear weighting versus arbitrary estimators across real, vector-target, complex Hermitian, and Euclidean vector sampling designs, with expected-budget sampling minimax rates and diagonal certificates"
+keywords = ["minimax estimation", "weighted means", "survey sampling", "Grothendieck inequality", "linear estimators", "semidefinite relaxation"]
+license = "Apache-2.0"
+defaultTargets = ["WeightedMeans", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "WeightedMeans"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

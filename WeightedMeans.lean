@@ -1,0 +1,23 @@
+module
+
+public import WeightedMeans.Statistics.Estimation.Examples.ThreePairs
+public import WeightedMeans.Statistics.Estimation.WeightingAffineSharp
+public import WeightedMeans.Statistics.Estimation.WeightingCertificate
+public import WeightedMeans.Statistics.Estimation.WeightingClippedComparison
+public import WeightedMeans.Statistics.Estimation.WeightingComplexSharp
+public import WeightedMeans.Statistics.Estimation.WeightingEuclideanChi
+public import WeightedMeans.Statistics.Estimation.WeightingEuclideanMomentSharp
+public import WeightedMeans.Statistics.Estimation.WeightingEuclideanOutcomeUpper
+public import WeightedMeans.Statistics.Estimation.WeightingEuclideanSharp
+public import WeightedMeans.Statistics.Estimation.WeightingEuclideanUpper
+public import WeightedMeans.Statistics.Estimation.WeightingHermitian
+public import WeightedMeans.Statistics.Estimation.WeightingIsEnough
+public import WeightedMeans.Statistics.Estimation.WeightingMeanSharp
+public import WeightedMeans.Statistics.Estimation.WeightingMomentSharp
+public import WeightedMeans.Statistics.Estimation.WeightingOutcomeCertificate
+public import WeightedMeans.Statistics.Estimation.WeightingOutcomes
+public import WeightedMeans.Statistics.Estimation.WeightingProgram
+public import WeightedMeans.Statistics.Estimation.WeightingRepeatLowerDesign
+public import WeightedMeans.Statistics.Estimation.WeightingRepeatLowerSRS
+public import WeightedMeans.Statistics.Estimation.WeightingSharp
+public import WeightedMeans.Statistics.Estimation.WeightingVector

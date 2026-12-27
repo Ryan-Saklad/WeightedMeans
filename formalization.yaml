@@ -1,0 +1,483 @@
+version: v0.4
+
+project:
+  name: "How Good Are Weighted Means?"
+  description: >-
+    When a known random sampling design reveals bounded entries of an unknown population (or
+    independent random outcomes with bounded second moments), how much smaller can the worst-case
+    mean squared error of an arbitrary nonlinear estimator be than that of fixed linear weights?
+    Settling the question posed by Chen, Valiant, and Valiant (NeurIPS 2020), this self-contained
+    Lean 4 formalization establishes the classical positive semidefinite Grothendieck constants as
+    the exact statistical minimax risk ratios against arbitrary estimators, together with the
+    accompanying finite-sample minimax and duality results: exact three-pair minimax bounds and
+    1.069 separation (Section 1, Appendix E); the real π / 2 upper bounds for exact readings and
+    independent outcomes with dominated second moments (Theorem 1(a)-(b)) plus Gaussian residual
+    floor and minimax covariance matching (Theorems 7-8, Appendix A); real ordinary-mean, affine,
+    and second-moment sharpness plus conditional finite clipped comparisons at r = 3249 and
+    r = 2500 (Theorem 2(a)-(b), Section 4, Appendix C); vector targets and shifted centers
+    (Theorem 4); complex Hermitian 4 / π upper bounds, simultaneous real/complex sharpness, and
+    fourth-root Fourier sharpness (Theorem 5, Appendix D.5); dimension-independent Euclidean
+    comparisons, simultaneous exact and second-moment affine-matrix sharpness, classical values at
+    k = 1, 2, and 1 ≤ 1 / γ_k ≤ 1 + 1 / k → 1 (Theorem 6, Section 7.3, Appendix D.4); exact
+    expected-budget sampling minimax risks (Theorem 13, Appendix E); and diagonal certificates and
+    saddle-point programs (Section 6 eq. (3), Theorem 14, Appendix E).
+  authors:
+    - Ryan Saklad
+  responsible_maintainers:
+    - Ryan Saklad
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.ST, math.OC, cs.LG]
+  msc2020: [62C20, 62D05]
+
+sources:
+  - title: "How Good Are Weighted Means?"
+    authors:
+      - Ryan Saklad
+    type: original-proof
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Original mathematical proofs and Lean 4 formalization establishing the sharp statistical
+      minimax risk comparisons, sharpness constructions, finite-sample minimax sampling rates, and
+      diagonal certificate duality: Section 1 & Appendix E (exact three-pair minimax values and
+      1.069 separation), Theorem 1(a)-(b) & Theorems 7-8 (real π / 2 upper bounds for exact
+      readings and independent outcomes with dominated second moments, Gaussian residual floor,
+      and uniform covariance minimax matching), Theorem 2(a)-(b) & Appendix C (ordinary-mean,
+      bounded-outcome, affine, and second-moment sharpness plus conditional finite clipped
+      comparisons at r = 3249 and r = 2500), Theorem 4 (real vector targets, PSD quadratic losses,
+      and shifted centers), Theorem 5 & Appendix D.5 (complex Hermitian 4 / π upper bounds,
+      simultaneous real/complex sharpness, and fourth-root Fourier sharpness), Theorem 6, Section
+      7.3 & Appendix D.4 (dimension-independent Euclidean exact and outcome comparisons,
+      simultaneous affine-matrix sharpness for exact and second-moment outcomes, low-dimensional
+      efficiencies, and 1 ≤ 1 / γ_k ≤ 1 + 1 / k → 1), Theorem 13 (two expected-budget sampling
+      minimax results), and Section 6 & Theorem 14 (diagonal certificates and saddle-point
+      programs). The underlying geometric constants π / 2, 4 / π, and 1 / γ_k = k / (𝔼‖g‖)² are
+      classical positive semidefinite Grothendieck constants (Rietz 1974, Nesterov 1998,
+      Ben-Tal-Nemirovski-Roos 2003, Zhang-Huang 2006, So-Zhang-Ye 2007, Briët-de Oliveira
+      Filho-Vallentin 2010).
+  - title: "Worst-Case Analysis for Randomly Collected Data"
+    authors:
+      - Justin Y. Chen
+      - Gregory Valiant
+      - Paul Valiant
+    id: "NeurIPS 2020; arXiv:1911.03605"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Direct antecedent posing the universal linear-versus-arbitrary worst-case MSE ratio question over random sampling designs (Fact 1 and Section 1.3), reporting a 1.004 separation and introducing the unit-box covariance relaxation."
+  - title: "Faster Algorithms and Constant Lower Bounds for the Worst-Case Expected Error"
+    authors:
+      - Jonah Brown-Cohen
+    id: "NeurIPS 2021; arXiv:2112.13832"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Develops faster online gradient algorithms and structural constant lower bounds for the Chen-Valiant-Valiant worst-case expected error problem."
+  - title: "CausalSmith: a formally grounded, self-improving agentic framework for automated research in causal inference"
+    authors:
+      - Jiyuan Tan
+      - Vasilis Syrgkanis
+    id: "arXiv:2607.22511, 2026"
+    type: preprint
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Tan and Syrgkanis describe the framework. The archived automated run exp_offpolicy_fourier_overlap_minimax_frontier_v1 (downgraded) is the source of the off-policy analysis. Its manuscript uses a spherical prior and reflection argument for a rank-dependent comparison under independent treatment coins."
+  - title: "A proof of the Grothendieck inequality"
+    authors:
+      - R. E. Rietz
+    id: "Israel Journal of Mathematics 19:271-276, 1974"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Establishes the classical real positive semidefinite Grothendieck constant π / 2 via Gaussian rounding (Theorem 4; building on Grothendieck 1953)."
+  - title: "Semidefinite relaxation and nonconvex quadratic optimization"
+    authors:
+      - Yurii Nesterov
+    id: "Optimization Methods and Software 9(1-3):141-160, 1998"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Establishes the classical 2 / π semidefinite relaxation bound for real positive semidefinite quadratic optimization over signs (Theorem 3.3)."
+  - title: "Extended matrix cube theorems with applications to μ-theory in control"
+    authors:
+      - A. Ben-Tal
+      - A. Nemirovski
+      - C. Roos
+    id: "Mathematics of Operations Research 28:497-523, 2003"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Establishes the classical complex positive semidefinite Grothendieck ratio π / 4 (Eq. (57); see also Zhang and Huang, SIAM J. Optim. 16:871-890, 2006)."
+  - title: "On approximating complex quadratic optimization problems via semidefinite programming relaxations"
+    authors:
+      - A. Man-Cho So
+      - J. Zhang
+      - Y. Ye
+    id: "Mathematical Programming 110:93-110, 2007"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Develops the finite m-th roots-of-unity phase rounding factor (√π / 2) sin(π / m) / (π / m) (Lemma 2 and Theorem 1) used directly in the proof of Theorem 5."
+  - title: "The positive semidefinite Grothendieck problem with rank constraint"
+    authors:
+      - Jop Briët
+      - Fernando Mário de Oliveira Filho
+      - Frank Vallentin
+    id: "ICALP 2010, LNCS 6198, pp. 31-42; arXiv:0910.5765"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Establishes the classical rank-k positive semidefinite Grothendieck ratios γ_k = (𝔼‖g‖)² / k (Theorem 1; recovering 2 / π at k = 1 and π / 4 at k = 2)."
+  - title: "A generalized Grothendieck inequality and nonlocal correlations that require high entanglement"
+    authors:
+      - Jop Briët
+      - Harry Buhrman
+      - Ben Toner
+    id: "Communications in Mathematical Physics 305:827-843, 2011"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Establishes the spherical projection length ratio γ_k / γ_r for rank-constrained Grothendieck inequalities (Theorem 1 and Lemma 4)."
+  - title: "Minimax risk over hyperrectangles, and implications"
+    authors:
+      - David L. Donoho
+      - Richard C. Liu
+      - Brenda MacGibbon
+    id: "Annals of Statistics 18(3):1416-1437, 1990"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical theory of linear-versus-nonlinear minimax risk over orthosymmetric quadratically convex classes in Gaussian sequence models (building on Ibragimov and Khas'minskii 1985)."
+  - title: "Near-optimality of linear recovery in Gaussian observation scheme under ‖·‖₂²-loss"
+    authors:
+      - Anatoli Juditsky
+      - Arkadi Nemirovski
+    id: "Annals of Statistics 46(4):1603-1629, 2018; arXiv:1602.01355"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Semidefinite linear recovery under fixed indirect Gaussian observation operators and quadratic constraints (see also Statistical Inference via Convex Optimization, Princeton University Press, 2020)."
+  - title: "On general minimax theorems"
+    authors:
+      - Maurice Sion
+    id: "Pacific Journal of Mathematics 8(1):171-176, 1958"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Minimax theorem invoked via Mathlib to establish uniform weights matching the hardest covariance residual (Theorem 8)."
+  - title: "Convex Optimization"
+    authors:
+      - Stephen Boyd
+      - Lieven Vandenberghe
+    id: "Cambridge University Press, 2004"
+    type: book
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Hyperplane separation argument for Slater duality (Section 5.3.2) used in the diagonal certificate duality theorem (Theorem 14)."
+  - title: "Some applications of the Cramér-Rao inequality"
+    authors:
+      - Joseph L. Hodges Jr.
+      - Erich L. Lehmann
+    id: "Proc. Second Berkeley Symposium on Mathematical Statistics and Probability, pp. 13-22, 1951"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Differential comparison method (§2, Problem 5, eq. (2.10)) used in the formal lower-bound proof of Theorem 13 (alongside Hodges and Lehmann 1950, 1982, and Rinott 2009)."
+  - title: "Analysis of Boolean Functions"
+    authors:
+      - Ryan O'Donnell
+    id: "Cambridge University Press, 2014"
+    type: book
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical 2 / π theorem and small-coefficient sign-sum bound for first-level Fourier weights on the Boolean cube (Section 5.4 and Theorem 5.16; see also König, Schütt, and Tomczak-Jaegermann 1999 and Yu 2026)."
+  - title: "Wavelet thresholding for nonnecessarily Gaussian noise: Idealism"
+    authors:
+      - Roland Averkamp
+      - Christian Houdré
+    id: "Annals of Statistics 31:110-151, 2003"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Non-Gaussian soft-thresholding risk bounds (proof of Theorem 2.1, (2.7)-(2.8) and Remark 2.3) used in the finite clipped comparisons of Appendix C (with Hoeffding 1963)."
+  - title: "Thirty conjectures in Boolean function analysis"
+    authors:
+      - Vu Khac Ky
+      - Anh Dang
+    id: "arXiv:2612.30196v1, 2026"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Appendix C proves the needed Fourier bound (technical supplement Corollary III.2.2 at p = 1/3) by adapting the cosine argument of Ky (arXiv:2612.24787v1, p. 8). Lean retains LevelOneHalfCap as an explicit hypothesis in clipped_comparison_3249 and clipped_comparison_2500."
+  - title: "Worst case complexity of problems with random information noise"
+    authors:
+      - Leszek Plaskota
+    id: "Journal of Complexity 12:416-439, 1996"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Repeated-observation noise-reduction transfer related to the block-averaging sharpness constructions for second-moment independent outcomes (Theorems 2 and 6)."
+  - title: "Which Step Broke the Agent? What We Can Still Say When the Log or the Randomness Changes"
+    authors:
+      - Ryan Saklad
+    id: "Hexagon 2612.06816v2, 2026"
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: "Public source of Lemma 9 (the small-coefficient sign-sum bound with additive error δ used in the sharpness proofs of Theorems 2, 5, and 6)."
+
+related_formalizations:
+  - id: "https://github.com/Lean-MoDS/StatsMLlib/blob/edcd3104f1eaf6b2eba9d2fc7ecb0f09aa7f606f/StatsMLlib/Probability/Gaussian/ChiMean.lean"
+    relationship: adapts
+    note: >-
+      WeightedMeans/Foundations/Probability/StdGaussianCore.lean adapts the Apache-2.0 standard
+      Gaussian density, second-moment, and chi-mean recurrence proofs from StatsMLlib
+      (Kei Tsukamoto, commit edcd3104f1eaf6b2eba9d2fc7ecb0f09aa7f606f, ChiMean.lean and
+      NormMoment.lean) directly over Mathlib with no vendored subtrees; WeightingEuclideanChi
+      invokes integral_norm_stdGaussian_euclideanSpace_pos and
+      integral_norm_stdGaussian_euclideanSpace_mul_succ. Challenge.lean imports only Mathlib.
+  - id: "https://github.com/Ryan-Saklad/WhichStep/blob/094cda3082bed1192129ca1766a666bcdb622c9c/WhichStep/Basic/Probability2.lean#L125-L569"
+    relationship: adapts
+    note: >-
+      WeightedMeans/Foundations/Probability/SignSums.lean (and SignSumsCore.lean) shares the
+      small-coefficient sign-sum proof (Lemma 9, expectation_uniformVec_abs_sign_sum_le) with the
+      released WhichStep formalization (commit 094cda3082bed1192129ca1766a666bcdb622c9c, Palomar
+      record PALOMAR-2026-12-25-000006-v1). Challenge.lean imports only Mathlib.
+
+status:
+  scope: >-
+    Challenge.lean states 34 theorems using only Mathlib imports, covering all results claimed as
+    formalized in Appendix F of the manuscript: three-pair minimax bounds and 1.069 separation
+    (Section 1, Appendix E), real π / 2 exact and dominated-moment outcome comparisons plus
+    covariance floor and minimax matching (Theorem 1(a)-(b), Theorems 7-8), ordinary-mean,
+    bounded-outcome, affine, and second-moment sharpness plus conditional finite clipped
+    comparisons at r = 3249 and r = 2500 (Theorem 2(a)-(b), Section 4, Appendix C), vector targets
+    and shifted centers (Theorem 4), complex Hermitian 4 / π exact and outcome comparisons plus
+    simultaneous real/complex and fourth-root Fourier sharpness (Theorem 5, Appendix D.5),
+    dimension-independent Euclidean exact and outcome comparisons, simultaneous exact and
+    second-moment affine-matrix sharpness, low-dimensional efficiencies, and 1 ≤ 1 / γ_k ≤ 1 + 1 / k → 1
+    (Theorem 6, Section 7.3, Appendix D.4), expected-budget sampling minimax risks (Theorem 13,
+    Appendix E), and diagonal certificates and saddle-point programs (Section 6 eq. (3),
+    Theorem 14, Appendix E).
+  completeness: complete
+  deliverables:
+    - name: Solution
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Claude Opus 5.6, GPT 6.3 Astra, and Gemini 4 Neon developed proofs and formalizations
+        under Ryan Saklad's direction. Lean 4 checked all formal proofs against Mathlib.
+  notes: >-
+    Ryan Saklad directed the work of Claude Opus 5.6, GPT 6.3 Astra, and Gemini 4 Neon, which
+    produced most of the arguments, Lean 4 proofs, and exposition.
+
+fidelity:
+  divergences: >-
+    Sampling designs use finite draw and population index types (Fintype Ω, Fintype ι). Competing
+    methods Q may be arbitrary functions without measurability restrictions in exact-observation
+    theorems; in independent-outcome theorems, integration uses Mathlib's Bochner integral over
+    product probability measures (infinite competitor risk is handled separately in the
+    manuscript). For the finite clipped comparisons (Appendix C), clipped_comparison_3249 takes
+    LevelOneHalfCap 3249 (Ky and Dang 2026, technical supplement Cor. III.2.2 at p = 1/3) as an
+    explicit hypothesis, and clipped_comparison_2500 additionally takes
+    HalfSampleExcess 10 (237 / 500) (4 / 10 ^ 6) as an explicit hypothesis. For Theorem 14
+    (diagonal certificates), the formal statements assume a coordinatewise positive vector d ∈ D,
+    corresponding to the manuscript's reduction after omitting identically zero coordinates. For
+    Theorem 13 (two sampling budgets), Lean proves the minimax lower bounds via the Hodges-Lehmann
+    differential comparison and a supporting line rather than the manuscript's beta-posterior
+    calculation. The three-pair theorem (three_pairs_exact_bounds) covers exact readings only (the
+    extension to k repeated outcomes in Section 1 / Appendix E is a written argument); shifted-center
+    complex translation (Theorem 5), randomization reductions, the plane interpretation of lower
+    examples, the dimension-three constant γ_3 = 8 / (3 π) in Section 7.3, and numerical tables
+    are written arguments in the manuscript. The transformer-checkpoint realization and benchmark
+    corollary (Section 5, Corollary 3) and the finite-rank and infinite-dimensional Hilbert
+    corollaries (Appendix D.3, Corollaries 10-12) are presented as mathematical arguments in the
+    manuscript rather than included in this standalone Lean package.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Independent automated audits verified statement fidelity, quantifier scope, and axiom purity
+    against the manuscript. The work has not undergone traditional peer review.
+
+alignment:
+  namespace: WeightedMeans.Main
+  statements:
+    - source: "Section 1 & Appendix E (Three-pair exact minimax bounds and > 1.069 separation)"
+      lean: WeightedMeans.Main.three_pairs_exact_bounds
+      module: Solution
+      status: proved
+      note: "Exact minimax risks (2 - √3) / 2 for linear weightings and (21 - 4√17) / 36 for unrestricted methods on exact three-pair readings, with strict separation above 1.069."
+    - source: "Theorem 1(a) (Real comparison, exact readings)"
+      lean: WeightedMeans.Main.weighting_within_half_pi
+      module: Solution
+      status: proved
+      note: "Fixed linear weights achieve worst-case MSE within π / 2 of every competitor over any nonempty convex compact second-moment set D."
+    - source: "Theorem 1(b) (Real comparison, independent outcomes)"
+      lean: WeightedMeans.Main.weighting_within_half_pi_outcomes
+      module: Solution
+      status: proved
+      note: "Same π / 2 guarantee over all independent laws with second moments dominated by some d ∈ D, witnessed by laws supported on opposite values with squared amplitudes in D, allowing point masses."
+    - source: "Theorem 7 (Appendix A: Residual lower bound)"
+      lean: WeightedMeans.Main.weighting_floor
+      module: Solution
+      status: proved
+      note: "For every PSD covariance M and every competitor Q, some population x with x_i² = M_ii forces risk at least (2 / π) 𝔼 res_M(A, b)."
+    - source: "Theorem 8 (Appendix A: Weights that match linear prediction)"
+      lean: WeightedMeans.Main.exists_weights_le_linear_residual
+      module: Solution
+      status: proved
+      note: "Over any nonempty convex compact set of PSD covariance matrices, one fixed weighting matches the hardest expected linear prediction residual."
+    - source: "Theorem 2(a) (Sharpness for the ordinary mean, exact readings)"
+      lean: WeightedMeans.Main.weighting_half_pi_is_sharp
+      module: Solution
+      status: proved
+      note: "No factor strictly below π / 2 holds universally, even for exact readings of the unweighted mean on [-1, 1]^ι."
+    - source: "Theorem 2(b) (Sharpness for bounded independent outcomes)"
+      lean: WeightedMeans.Main.weighting_half_pi_is_sharp_outcomes
+      module: Solution
+      status: proved
+      note: "One design per c < π / 2 defeats every linear weighting across all positive repetition counts k > 0 for bounded outcomes in [-1, 1]."
+    - source: "Theorem 2 & Appendix D.1 (Affine sharpness, exact readings)"
+      lean: WeightedMeans.Main.affine_weighting_half_pi_is_sharp
+      module: Solution
+      status: proved
+      note: "Draw-dependent intercepts do not lower the universal factor π / 2 for the ordinary mean on [-1, 1]^ι."
+    - source: "Section 4, Table 1 & Appendix D.4 (Affine sharpness, second-moment independent outcomes)"
+      lean: WeightedMeans.Main.affine_weighting_half_pi_is_sharp_moments
+      module: Solution
+      status: proved
+      note: "One design per c < π / 2 works for every k > 0 with a continuous competitor of integrable squared loss on all independent laws of second moment at most one, defeating all affine rules."
+    - source: "Appendix C (Finite clipped comparison at r = 3249, m = 13)"
+      lean: WeightedMeans.Main.clipped_comparison_3249
+      module: Solution
+      status: proved
+      note: "Strict ratio above 1.0021 against every weighting at r = 3249, m = 13, t = 12/25, conditional only on LevelOneHalfCap 3249."
+    - source: "Section 4 & Appendix C (Finite clipped comparison at r = 2500, m = 10)"
+      lean: WeightedMeans.Main.clipped_comparison_2500
+      module: Solution
+      status: proved
+      note: "Strict ratio above 1.001 against every weighting at r = 2500, m = 10, t = 237/500, conditional on LevelOneHalfCap 2500 and HalfSampleExcess 10 (237 / 500) (4 / 10 ^ 6)."
+    - source: "Theorem 4 (Several targets, exact scalar readings)"
+      lean: WeightedMeans.Main.vector_weighting_within_half_pi
+      module: Solution
+      status: proved
+      note: "Matrix weights stay within π / 2 under draw-dependent PSD quadratic losses, witnessed by a single population across all target coordinates."
+    - source: "Theorem 4 (Several targets, independent scalar outcomes)"
+      lean: WeightedMeans.Main.vector_weighting_within_half_pi_outcomes
+      module: Solution
+      status: proved
+      note: "Same π / 2 guarantee for independent scalar outcomes with dominated second moments, witnessed by one tuple of laws supported on opposite values, allowing point masses."
+    - source: "Theorem 4 (Shifted center, exact scalar readings)"
+      lean: WeightedMeans.Main.affine_weighting_within_half_pi
+      module: Solution
+      status: proved
+      note: "Affine matrix weights stay within π / 2 on populations shifted by any known center x₀."
+    - source: "Theorem 4 (Shifted center, independent scalar outcomes)"
+      lean: WeightedMeans.Main.affine_weighting_within_half_pi_outcomes
+      module: Solution
+      status: proved
+      note: "Affine matrix weights stay within π / 2 for translated independent outcomes under second-moment bounds about a known center x₀."
+    - source: "Theorem 5 (Complex weights, exact readings)"
+      lean: WeightedMeans.Main.hermitian_weighting_within_four_div_pi
+      module: Solution
+      status: proved
+      note: "Complex matrix weights achieve worst-case error within 4 / π under draw-dependent Hermitian PSD loss matrices."
+    - source: "Theorem 5 (Complex weights, independent outcomes)"
+      lean: WeightedMeans.Main.hermitian_weighting_outcomes_within_four_div_pi
+      module: Solution
+      status: proved
+      note: "Same 4 / π guarantee for independent complex outcomes with second moments dominated by some s ∈ D, requiring competitor bounds only on finite circle laws."
+    - source: "Theorem 5 (Simultaneous real and complex ordinary-mean sharpness)"
+      lean: WeightedMeans.Main.simultaneous_mean_sharp
+      module: Solution
+      status: proved
+      note: "One uniform ordinary-mean sampling design simultaneously witnesses sharpness of both π / 2 (real) and 4 / π (complex)."
+    - source: "Theorem 5 & Appendix D.5 (Fourth-root complex Fourier sharpness)"
+      lean: WeightedMeans.Main.complex_fourier_sharp
+      module: Solution
+      status: proved
+      note: "Second sharp family with varying first-level Fourier targets on {1, i, -1, -i}^r defeating every complex linear weighting below 4 / π."
+    - source: "Theorem 6 (One system of weights in every dimension, exact readings)"
+      lean: WeightedMeans.Main.euclidean_simultaneous_comparison
+      module: Solution
+      status: proved
+      note: "Scalar weights chosen before fixing the dimension k achieve the exact efficiency (𝔼‖g‖)² / k across all k > 0."
+    - source: "Theorem 6 (One system of weights in every dimension, independent outcomes)"
+      lean: WeightedMeans.Main.euclidean_simultaneous_outcome_comparison
+      module: Solution
+      status: proved
+      note: "Dimension-independent scalar weights achieve efficiency k across all k > 0 for independent vector outcomes, testing competitors only on finite sphere laws."
+    - source: "Theorem 6 (Simultaneous Euclidean sharpness, exact readings)"
+      lean: WeightedMeans.Main.euclidean_sharp
+      module: Solution
+      status: proved
+      note: "One sequence of uniform designs defeats every affine matrix rule at every factor below 1 / efficiency k in every fixed dimension k > 0."
+    - source: "Theorem 6 & Appendix D.4 (Simultaneous Euclidean sharpness, independent outcomes)"
+      lean: WeightedMeans.Main.euclidean_sharp_moments
+      module: Solution
+      status: proved
+      note: "One sequence of uniform designs defeats every affine matrix rule below 1 / efficiency k for every fixed k > 0 and every positive repetition count m > 0 under unit second-moment bounds."
+    - source: "Section 7.3 (Classical low-dimensional Gaussian efficiencies)"
+      lean: WeightedMeans.Main.euclidean_efficiency_low_dims
+      module: Solution
+      status: proved
+      note: "Verifies the classical values efficiency 1 = 2 / π and efficiency 2 = π / 4 via the adapted StatsMLlib chi-mean recurrence."
+    - source: "Section 7.3 & Appendix D.4 eq. (9) (Euclidean dimension bounds and limit)"
+      lean: WeightedMeans.Main.euclidean_inverse_efficiency_tendsto_one
+      module: Solution
+      status: proved
+      note: "Proves 1 ≤ 1 / efficiency k ≤ 1 + 1 / k for all k > 0 and 1 / efficiency k → 1 as k → ∞."
+    - source: "Theorem 13 (Appendix E: Simple random sampling minimax risks)"
+      lean: WeightedMeans.Main.weighting_repeat_lower_srs
+      module: Solution
+      status: proved
+      note: "Drawing m of N sites uniformly without replacement with k independent readings each matches SRS moments and attains the exact minimax risks for exact and repeated readings."
+    - source: "Theorem 13 (Appendix E: Balanced fixed-size sampling minimax risks)"
+      lean: WeightedMeans.Main.weighting_repeat_lower_balanced
+      module: Solution
+      status: proved
+      note: "Any fixed-size sampling design matching the first two SRS sample-mean moments attains the same exact and repeated minimax risks."
+    - source: "Theorem 13 (Appendix E: Expected-site minimax lower bound, exact data)"
+      lean: WeightedMeans.Main.weighting_repeat_lower_expected_exact
+      module: Solution
+      status: proved
+      note: "Any preassigned finite design with expected sample size at most m incurs worst risk at least (v / (1 + v))² for every estimator, witnessed on signs."
+    - source: "Theorem 13 (Appendix E: Expected-budget minimax lower bound, independent readings)"
+      lean: WeightedMeans.Main.weighting_repeat_lower_expected_readings
+      module: Solution
+      status: proved
+      note: "Any preassigned list design with expected distinct sites at most m and expected readings at most m * k incurs worst risk at least (σ / (1 + σ))² for every estimator, witnessed on sign laws."
+    - source: "Section 6 eq. (3) (Diagonal certificate characterization)"
+      lean: WeightedMeans.Main.is_weight_certificate_iff
+      module: Solution
+      status: proved
+      note: "Equivalence between the PSD matrix condition diagonal l - residualGram p r ≥ 0 with n ≤ l and the pointwise quadratic guarantee 𝔼[(r · x)²] ≤ ∑ l_i x_i²."
+    - source: "Theorem 14 (Appendix E: Diagonal certificates, fixed exact-reading weights)"
+      lean: WeightedMeans.Main.weighting_certificate
+      module: Solution
+      status: proved
+      note: "For any fixed exact-reading weights and coordinatewise positive budget set D, some maximizing covariance M and optimal certificate l attain the covariance relaxation and bound worst-case risk."
+    - source: "Theorem 14 (Appendix E: Diagonal certificates, fixed independent-outcome weights)"
+      lean: WeightedMeans.Main.weighting_outcome_certificate
+      module: Solution
+      status: proved
+      note: "Analogous attainment of a maximizing feasible pair (M, d) and matching optimal certificate l bounding worst-case risk over dominated second-moment outcome laws."
+    - source: "Theorem 14 (Appendix E: Joint optimization of exact-reading weights and certificates)"
+      lean: WeightedMeans.Main.weighting_program
+      module: Solution
+      status: proved
+      note: "Jointly optimal exact-reading weights W, covariance M, and certificate l whose value equals the maximum expected residual V and lower-bounds every certificate of every weighting at M.diag."
+    - source: "Theorem 14 (Appendix E: Joint optimization of outcome weights and certificates)"
+      lean: WeightedMeans.Main.weighting_outcome_program
+      module: Solution
+      status: proved
+      note: "Jointly optimal independent-outcome weights w, feasible pair (M, d), and certificate l forming a saddle point and lower-bounding every certificate of every weighting at d."
